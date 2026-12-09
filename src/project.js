@@ -1,6 +1,10 @@
 import { Todo } from "./todo.js";
 
 class Project {
+  constructor(name) {
+    this.name = name;
+    this.id = crypto.randomUUID();
+  }
   #todolist = [];
 
   addTodo(title, description, dueDate, priority, status, notes) {
@@ -13,6 +17,7 @@ class Project {
       notes,
     );
     this.#todolist.push(Todo1);
+    return Todo1;
   }
 
   markComplete(id) {
@@ -33,7 +38,7 @@ class Project {
     }
   }
 
-  get projects() {
+  get todos() {
     return [...this.#todolist];
   }
 }
