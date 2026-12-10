@@ -9,5 +9,39 @@
     <ul id="project-list"></ul>
     <h2 id="project-name"></h2>
     <ul id="todo-list"></ul>
+
+    <button id="new-project-button">New project</button>
+    <form id="project-form" class="hidden">
+      <label for="new-project-name">Project name</label>
+      <input type="text" id="new-project-name" required />
+
+      <button type="submit">Add</button>
+      <button type="button" id="cancel-project-button">Cancel</button>
+    </form>
+
+    <button id="new-to-do-button">New to-do</button>
+    <form id="to-do-form" class="hidden">
+      <label for="new-to-do-title">Title</label>
+      <input type="text" id="new-to-do-title" required />
+
+      <label for="new-to-do-description">Description</label>
+      <input type="text" id="new-to-do-description" required />
+
+      <label for="new-to-do-date">Due Date</label>
+      <input type="date" id="new-to-do-date" />
+
+      <label for="new-to-do-priority">Priority</label>
+      <select id="new-to-do-priority">
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+
+      <label for="new-to-do-project">Project</label>
+      <select id="new-to-do-project"></select>
+
+      <button type="submit">Add</button>
+      <button type="button" id="cancel-to-do-button">Cancel</button>
+    </form>
   </body>
 </html>

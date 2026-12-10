@@ -1,12 +1,14 @@
 import "./styles.css";
 
 import { ProjectList } from "./project-list.js";
-import { startPage } from "./dom.js"
+import { startPage } from "./dom.js";
 
 const projectList = new ProjectList();
 console.log("The project list variable holds: " + projectList);
-console.log("The projects in the project list variable before adding any: " + projectList.Projects);
-
+console.log(
+  "The projects in the project list variable before adding any: " +
+    projectList.Projects,
+);
 
 projectList.addProject("Inbox");
 console.log(projectList.Projects);

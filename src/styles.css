@@ -34,3 +34,7 @@ body {
   grid-area: todos;
   outline: 4px solid green;
 }
+
+.hidden {
+  display: none;
+}
