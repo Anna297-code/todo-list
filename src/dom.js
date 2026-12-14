@@ -1,34 +1,137 @@
 let openProjectId = null;
+let currentList = null;
+let todoBeingEdited = null;
+
+const todo_list_element = document.getElementById("todo-list");
+
+function makeDetails(todo) {
+  // make the details, summary and ul (the lines you have now)
+  const detailsElement = document.createElement("details");
+  const summaryElement = document.createElement("summary");
+  summaryElement.textContent = todo.title + " " + todo.dueDate;
+  const hiddenDetails = document.createElement("ul");
+
+  const listElement1 = document.createElement("li");
+  listElement1.textContent = todo.description;
+  const listElement2 = document.createElement("li");
+  listElement2.textContent = todo.priority;
+  const listElement3 = document.createElement("li");
+  listElement3.textContent = todo.notes;
+
+  hiddenDetails.appendChild(listElement1);
+  hiddenDetails.appendChild(listElement2);
+  hiddenDetails.appendChild(listElement3);
+  detailsElement.appendChild(hiddenDetails);
+  detailsElement.appendChild(summaryElement);
+  // add the priority class and, if complete, the "complete" class
+
+  if (todo.priority === "high") {
+    detailsElement.classList.add("priority-high");
+  } else if (todo.priority === "medium") {
+    detailsElement.classList.add("priority-medium");
+  } else {
+    detailsElement.classList.add("priority-low");
+  }
+
+  if (todo.status === "complete") {
+    detailsElement.classList.add("complete");
+  }
+
+  // return the details
+  return detailsElement;
+}
+
+function makeCheckbox(todo) {
+  // make the checkbox, ticked if todo.status is complete
+  const checkBox = document.createElement("input");
+  checkBox.type = "checkbox";
+
+  if (todo.status === "complete") {
+    checkBox.checked = true;
+  } else {
+    checkBox.checked = false;
+  }
+
+  // click → todo.markComplete(), then redraw(currentList)
+  checkBox.addEventListener("click", function () {
+    todo.markComplete();
+    redraw(currentList);
+  });
+  // return the checkbox
+  return checkBox;
+}
+
+function makeDeleteButton(todo, project) {
+  // make the button
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+
+  // click → project.delete(todo.id), then redraw(currentList)
+  deleteButton.addEventListener("click", function () {
+    project.delete(todo.id);
+    redraw(currentList);
+  });
+  // return the button
+  return deleteButton;
+}
+
+function makeEditButton(todo) {
+  const editButton = document.createElement("button");
+  editButton.textContent = "Edit";
+
+  const form = document.getElementById("to-do-form");
+  const inputTitle = document.getElementById("new-to-do-title");
+  const inputDescription = document.getElementById("new-to-do-description");
+  const inputDueDate = document.getElementById("new-to-do-date");
+  const inputPriority = document.getElementById("new-to-do-priority");
+  const inputNotes = document.getElementById("new-to-do-notes");
+
+  editButton.addEventListener("click", function () {
+    todoBeingEdited = todo;
+    inputTitle.value = todo.title;
+    inputDescription.value = todo.description;
+    inputDueDate.value = todo.dueDate;
+    inputPriority.value = todo.priority;
+    inputNotes.value = todo.notes;
+
+    form.classList.remove("hidden");
+  });
+
+  return editButton;
+}
+
+function makeTodoItem(todo, project) {
+  // make the li
+  const todo_element = document.createElement("li");
+  // append makeCheckbox(todo), makeDetails(todo) and makeDeleteButton(todo, project)
+  const checkBox1 = makeCheckbox(todo);
+  const makeDetails1 = makeDetails(todo);
+  const makeDeleteButton1 = makeDeleteButton(todo, project);
+  const editButton1 = makeEditButton(todo);
+  todo_element.appendChild(checkBox1);
+  todo_element.appendChild(makeDetails1);
+  todo_element.appendChild(makeDeleteButton1);
+  todo_element.appendChild(editButton1);
+
+  // return the li
+  return todo_element;
+}
 
 function renderTodos(project) {
-  console.log(project);
-  console.log(project.todos);
-
+  // set the heading, empty the list
   const project_name_element = document.getElementById("project-name");
   project_name_element.textContent = project.name;
+  todo_list_element.innerHTML = "";
 
-  const todolist_element = document.getElementById("todo-list");
-  todolist_element.innerHTML = "";
-
+  // for each todo: append makeTodoItem(todo, project) to the list
   for (const todo of project.todos) {
-    const todo_element = document.createElement("li");
-
-    todo_element.textContent = todo.title + " " + todo.dueDate;
-    todolist_element.appendChild(todo_element);
-
-    if (todo.priority === "high") {
-      todo_element.classList.add("priority-high");
-    } else if (todo.priority === "medium") {
-      todo_element.classList.add("priority-medium");
-    } else {
-      todo_element.classList.add("priority-low");
-    }
+    const makeTodoItem1 = makeTodoItem(todo, project);
+    todo_list_element.appendChild(makeTodoItem1);
   }
 }
 
-const project_list_element = document.getElementById("project-list");
-
 function renderProjects(projectList) {
+  const project_list_element = document.getElementById("project-list");
   //Empty the #project-list element
   project_list_element.innerHTML = "";
   //Loop over projectList.projects
@@ -53,11 +156,14 @@ function renderProjects(projectList) {
 
 function startPage(projectList) {
   openProjectId = projectList.defaultProject.id;
+  currentList = projectList;
   renderProjects(projectList);
   renderTodos(projectList.defaultProject);
   newProjectForm(projectList);
   newToDoForm(projectList);
 }
+// start page sets openProjectId = todo "Inbox" id value
+// call renderProjects and pass in the projectList
 
 function redraw(projectList) {
   renderProjects(projectList);
@@ -97,9 +203,11 @@ function newToDoForm(projectList) {
   const inputDueDate = document.getElementById("new-to-do-date");
   const inputPriority = document.getElementById("new-to-do-priority");
   const inputProjectSelect = document.getElementById("new-to-do-project");
+  const inputNotes = document.getElementById("new-to-do-notes");
   const cancelButton = document.getElementById("cancel-to-do-button");
 
   newToDoButton.addEventListener("click", function () {
+    todoBeingEdited = null;
     form.classList.remove("hidden");
     inputProjectSelect.innerHTML = "";
 
@@ -114,24 +222,42 @@ function newToDoForm(projectList) {
   });
 
   cancelButton.addEventListener("click", function () {
+    todoBeingEdited = null;
     form.reset();
     form.classList.add("hidden");
   });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const foundProject = projectList.getProject(inputProjectSelect.value);
-    foundProject.addTodo(
-      inputTitle.value,
-      inputDescription.value,
-      inputDueDate.value,
-      inputPriority.value,
-      "not done",
-      "",
-    );
-    redraw(projectList);
-    form.classList.add("hidden");
-    form.reset();
+    if (todoBeingEdited !== null) {
+      todoBeingEdited.update(
+        inputTitle.value,
+        inputDescription.value,
+        inputDueDate.value,
+        inputPriority.value,
+        inputNotes.value,
+      );
+      todoBeingEdited = null;
+      redraw(currentList);
+      form.classList.add("hidden");
+      form.reset();
+    } else {
+      const foundProject = projectList.getProject(inputProjectSelect.value);
+
+      foundProject.addTodo(
+        inputTitle.value,
+        inputDescription.value,
+        inputDueDate.value,
+        inputPriority.value,
+        "not done",
+        inputNotes.value,
+      );
+
+      todoBeingEdited = null;
+      redraw(currentList);
+      form.classList.add("hidden");
+      form.reset();
+    }
   });
 }
 

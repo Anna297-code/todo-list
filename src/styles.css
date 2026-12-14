@@ -38,3 +38,8 @@ body {
 .hidden {
   display: none;
 }
+
+.complete {
+  text-decoration: line-through;
+  color: #888888;
+}

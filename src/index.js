@@ -4,17 +4,13 @@ import { ProjectList } from "./project-list.js";
 import { startPage } from "./dom.js";
 
 const projectList = new ProjectList();
-console.log("The project list variable holds: " + projectList);
-console.log(
-  "The projects in the project list variable before adding any: " +
-    projectList.Projects,
-);
+// creates a new projectList called projectList
 
 projectList.addProject("Inbox");
-console.log(projectList.Projects);
+// add a project "Inbox" to projectList
 
 const work = projectList.addProject("Work");
-console.log(projectList.Projects);
+// add a project "Work" to projectList and assign it to work
 
 projectList.defaultProject.addTodo(
   "Buy milk",
@@ -24,6 +20,8 @@ projectList.defaultProject.addTodo(
   "not done",
   "",
 );
+// To the first project in projectList, "Inbox", add the todo "Buy milk"
+
 work.addTodo(
   "Finish stage 3",
   "Todo List",
@@ -32,6 +30,7 @@ work.addTodo(
   "not done",
   "",
 );
-console.log(projectList.Projects);
+// To the work project add the todo "Finish stage 3"
 
 startPage(projectList);
+// pass projectList into startPage
