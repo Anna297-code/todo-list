@@ -20,6 +20,10 @@ class Project {
     return Todo1;
   }
 
+  addExistingTodo(todo) {
+    this.#todolist.push(todo);
+  }
+
   markComplete(id) {
     for (const item of this.#todolist) {
       if (item.id === id) {
@@ -40,6 +44,18 @@ class Project {
 
   get todos() {
     return [...this.#todolist];
+  }
+
+  static fromData(data) {
+    const newProject = new Project(data.name);
+    newProject.id = data.id;
+
+    for (const todo of data.todos) {
+      const reloadedTodo = Todo.fromData(todo);
+      newProject.addExistingTodo(reloadedTodo);
+    }
+
+    return newProject;
   }
 }
 

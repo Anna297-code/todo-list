@@ -9,6 +9,11 @@ class ProjectList {
     return projectA;
   }
 
+  addExistingProject(project) {
+    this.#projects.push(project
+    );
+  }
+
   get Projects() {
     return [...this.#projects];
   }

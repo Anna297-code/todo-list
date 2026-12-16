@@ -20,6 +20,14 @@ class Todo {
     this.priority = priority;
     this.notes = notes;
   }
+
+  static fromData(data){
+    const newTodo = new Todo(data.title, data.description, data.dueDate, data.priority, data.status, data.notes)
+    newTodo.id = data.id;
+    return newTodo
+  }
 }
+
+
 
 export { Todo };

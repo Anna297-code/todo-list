@@ -1,3 +1,6 @@
+import { format, parseISO, isValid } from "date-fns";
+import { saveProjects } from "./storage.js";
+
 let openProjectId = null;
 let currentList = null;
 let todoBeingEdited = null;
@@ -8,7 +11,16 @@ function makeDetails(todo) {
   // make the details, summary and ul (the lines you have now)
   const detailsElement = document.createElement("details");
   const summaryElement = document.createElement("summary");
-  summaryElement.textContent = todo.title + " " + todo.dueDate;
+
+  const parsedDate = parseISO(todo.dueDate); // parsedDate is the date's timestamp
+
+  if (isValid(parsedDate)) {
+    const formattedDate = format(parsedDate, "d MMM yyyy");
+    summaryElement.textContent = todo.title + " " + formattedDate;
+  } else {
+    summaryElement.textContent = todo.title + " No date";
+  }
+
   const hiddenDetails = document.createElement("ul");
 
   const listElement1 = document.createElement("li");
@@ -169,6 +181,7 @@ function redraw(projectList) {
   renderProjects(projectList);
   const openProject = projectList.getProject(openProjectId);
   renderTodos(openProject);
+  saveProjects(projectList);
 }
 
 function newProjectForm(projectList) {
