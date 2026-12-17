@@ -2,18 +2,30 @@
   content: "‼️";
   position: absolute;
   left: -40px;
-  color: #a32d2d;
 }
 
 .priority-medium::before {
   content: "❗️";
   position: absolute;
   left: -40px;
-  color: #a32d2d;
+}
+
+:root {
+  --tight: 8px;
+  --roomy: 32px;
+}
+
+#todo-list,
+h2,
+p {
+  margin: 0px;
+}
+#todo-list {
+  padding: 0px;
 }
 
 body {
-  font-family: "Courier Prime", sans-serif;
+  font-family: "Courier Prime", monospace;
   background-color: #fbf8f1;
   color: #042c53;
   font-size: 17px;
@@ -25,6 +37,7 @@ main {
   margin-left: auto;
   margin-right: auto;
   padding-left: 50px;
+  padding-top: var(--roomy);
 }
 
 .hidden {
@@ -42,7 +55,7 @@ main {
   padding: 0px;
   display: flex;
   gap: 10px;
-  align-items: center;
+  align-items: baseline;
   line-height: 32px;
   margin-left: auto;
   position: relative;
@@ -53,11 +66,44 @@ button {
   border: none;
   color: #042c53;
   font-size: 17px;
-  font-family: "Courier Prime", sans-serif;
+  font-family: "Courier Prime", monospace;
   text-decoration: underline;
   cursor: pointer;
 }
 
 li {
   list-style-type: none;
+}
+
+date {
+  color: #185fa5;
+}
+
+.todo-date {
+  color: #185fa5;
+}
+
+summary {
+  display: flex;
+  gap: 10px;
+}
+
+.projects-panel {
+  display: none;
+}
+
+h2 {
+  margin-bottom: var(--tight);
+}
+
+
+
+#new-to-do-button {
+  margin-bottom: var(--roomy);
+}
+
+#project-list {
+  margin: 0px;
+  padding: 0px;
+  margin-bottom: var(--roomy);
 }

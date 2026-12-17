@@ -11,15 +11,23 @@ function makeDetails(todo) {
   // make the details, summary and ul (the lines you have now)
   const detailsElement = document.createElement("details");
   const summaryElement = document.createElement("summary");
+  const todo_title = document.createElement("span");
+  todo_title.classList.add("todo-title");
+  todo_title.textContent = todo.title;
+  const todo_date = document.createElement("span");
+  todo_date.classList.add("todo-date");
 
   const parsedDate = parseISO(todo.dueDate); // parsedDate is the date's timestamp
 
   if (isValid(parsedDate)) {
     const formattedDate = format(parsedDate, "d MMM yyyy");
-    summaryElement.textContent = todo.title + " " + formattedDate;
+    todo_date.textContent = formattedDate;
   } else {
-    summaryElement.textContent = todo.title + " No date";
+    todo_date.textContent = "No date";
   }
+
+  summaryElement.appendChild(todo_title);
+  summaryElement.appendChild(todo_date);
 
   const hiddenDetails = document.createElement("ul");
 
@@ -34,10 +42,9 @@ function makeDetails(todo) {
   hiddenDetails.appendChild(listElement2);
   hiddenDetails.appendChild(listElement3);
   detailsElement.appendChild(hiddenDetails);
+
   detailsElement.appendChild(summaryElement);
   // add the priority class and, if complete, the "complete" class
-
- 
 
   if (todo.status === "complete") {
     detailsElement.classList.add("complete");
@@ -67,20 +74,6 @@ function makeCheckbox(todo) {
   return checkBox;
 }
 
-function makeDeleteButton(todo, project) {
-  // make the button
-  const deleteButton = document.createElement("button");
-  deleteButton.textContent = "Delete";
-
-  // click → project.delete(todo.id), then redraw(currentList)
-  deleteButton.addEventListener("click", function () {
-    project.delete(todo.id);
-    redraw(currentList);
-  });
-  // return the button
-  return deleteButton;
-}
-
 function makeEditButton(todo) {
   const editButton = document.createElement("button");
   editButton.textContent = "Edit";
@@ -106,10 +99,24 @@ function makeEditButton(todo) {
   return editButton;
 }
 
+function makeDeleteButton(todo, project) {
+  // make the button
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+
+  // click → project.delete(todo.id), then redraw(currentList)
+  deleteButton.addEventListener("click", function () {
+    project.delete(todo.id);
+    redraw(currentList);
+  });
+  // return the button
+  return deleteButton;
+}
+
 function makeTodoItem(todo, project) {
   // make the li
   const todo_element = document.createElement("li");
-   if (todo.priority === "high") {
+  if (todo.priority === "high") {
     todo_element.classList.add("priority-high");
   } else if (todo.priority === "medium") {
     todo_element.classList.add("priority-medium");
@@ -119,12 +126,13 @@ function makeTodoItem(todo, project) {
   // append makeCheckbox(todo), makeDetails(todo) and makeDeleteButton(todo, project)
   const checkBox1 = makeCheckbox(todo);
   const makeDetails1 = makeDetails(todo);
-  const makeDeleteButton1 = makeDeleteButton(todo, project);
   const editButton1 = makeEditButton(todo);
+  const makeDeleteButton1 = makeDeleteButton(todo, project);
+
   todo_element.appendChild(checkBox1);
   todo_element.appendChild(makeDetails1);
-  todo_element.appendChild(makeDeleteButton1);
   todo_element.appendChild(editButton1);
+  todo_element.appendChild(makeDeleteButton1);
 
   // return the li
   return todo_element;
