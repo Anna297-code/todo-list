@@ -175,6 +175,14 @@ function renderProjects(projectList) {
   }
 }
 
+function projectsToggle() {
+  const toggle = document.getElementById("projects-toggle");
+  const panel = document.getElementById("projects-panel");
+  toggle.addEventListener("click", function () {
+    panel.classList.toggle("hidden");
+  });
+}
+
 function startPage(projectList) {
   openProjectId = projectList.defaultProject.id;
   currentList = projectList;
@@ -182,6 +190,7 @@ function startPage(projectList) {
   renderTodos(projectList.defaultProject);
   newProjectForm(projectList);
   newToDoForm(projectList);
+  projectsToggle();
 }
 // start page sets openProjectId = todo "Inbox" id value
 // call renderProjects and pass in the projectList

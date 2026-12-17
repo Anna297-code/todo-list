@@ -88,9 +88,6 @@ summary {
   gap: 10px;
 }
 
-.projects-panel {
-  display: none;
-}
 
 h2 {
   margin-bottom: var(--tight);
