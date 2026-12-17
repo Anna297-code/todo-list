@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: Todo List",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#042C53",
+        "tonalRamp": ["#021527", "#042C53", "#0A3F72", "#185FA5", "#4A84C0", "#8FB3DA", "#C7DAEC", "#F0F5FA"]
+      },
+      "date-blue": {
+        "role": "secondary",
+        "displayName": "Date Blue",
+        "canonical": "#185FA5",
+        "tonalRamp": ["#0A2E4F", "#123F6B", "#185FA5", "#2E78C2", "#6AA0D6", "#A2C4E8", "#D1E2F3", "#F2F7FB"]
+      },
+      "priority-red": {
+        "role": "tertiary",
+        "displayName": "Priority Red",
+        "canonical": "#A32D2D",
+        "tonalRamp": ["#3F1111", "#5E1A1A", "#7E2424", "#A32D2D", "#C25858", "#DA9191", "#EFCACA", "#FAEBEB"]
+      },
+      "paper-bg": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FBF8F1",
+        "tonalRamp": ["#3A3630", "#5C564B", "#8A8273", "#B8AE9A", "#D9D1BF", "#EDE8DA", "#F7F3E9", "#FBF8F1"]
+      }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body", "purpose": "Every piece of running text on the page — titles, descriptions, button labels." },
+      "label": { "displayName": "Label", "purpose": "Small form field labels, in date blue, sitting above each input." }
+    },
+    "shadows": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Todo Row",
+      "kind": "custom",
+      "description": "One flex row: checkbox, title/details, Delete, Edit. Priority mark sits in the left gutter.",
+      "html": "<li class=\"ds-todo-row\"><input type=\"checkbox\" class=\"ds-checkbox\"><span class=\"ds-priority-mark\">!!</span><span class=\"ds-todo-title\">Buy stamps</span><span class=\"ds-todo-date\">17 Dec 2026</span><button class=\"ds-btn-link\">Edit</button><button class=\"ds-btn-link\">Delete</button></li>",
+      "css": ".ds-todo-row { display: flex; align-items: center; gap: 10px; list-style: none; padding: 0; font-family: \"Courier Prime\", sans-serif; font-size: 17px; line-height: 32px; color: #042C53; } .ds-priority-mark { color: #A32D2D; width: 50px; text-align: right; } .ds-todo-date { margin-left: auto; color: #185FA5; } .ds-todo-row.ds-complete .ds-todo-title { text-decoration: line-through; opacity: 0.5; color: #888888; }"
+    },
+    {
+      "name": "Button - Typed Word",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Default button treatment: no box, reads as a typed, underlined word.",
+      "html": "<button class=\"ds-btn-link\">Edit</button>",
+      "css": ".ds-btn-link { background: none; border: none; font: inherit; color: #042C53; text-decoration: underline; cursor: pointer; padding: 0; } .ds-btn-link:hover { color: #185FA5; } .ds-btn-link:focus-visible { outline: 2px solid #185FA5; outline-offset: 2px; }"
+    },
+    {
+      "name": "Button - Primary (Add)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one solid button on the page, used only to submit the to-do/project form.",
+      "html": "<button class=\"ds-btn-primary\">Add</button>",
+      "css": ".ds-btn-primary { background: #042C53; color: #FBF8F1; font: inherit; border: none; padding: 8px 24px; cursor: pointer; } .ds-btn-primary:hover { background: #185FA5; } .ds-btn-primary:focus-visible { outline: 2px solid #042C53; outline-offset: 2px; }"
+    },
+    {
+      "name": "Form Card",
+      "kind": "card",
+      "description": "Structured paper card for the new-todo/new-project forms, fixed and centered over a dimmed page.",
+      "html": "<form class=\"ds-form-card\"><h2 class=\"ds-form-heading\">New to-do</h2><div class=\"ds-field\"><label class=\"ds-label\">Title</label><input class=\"ds-input\"></div><div class=\"ds-form-actions\"><button class=\"ds-btn-link\">Cancel</button><button class=\"ds-btn-primary\">Add</button></div></form>",
+      "css": ".ds-form-card { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #FBF8F1; border: 1px solid #042C53; padding: 24px; max-width: 400px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .ds-form-heading { grid-column: 1 / -1; border-bottom: 1px solid #042C53; padding-bottom: 8px; font-weight: 700; } .ds-field { display: flex; flex-direction: column; grid-column: 1 / -1; } .ds-label { font-size: 12px; color: #185FA5; } .ds-input { font: inherit; background: none; border: none; border-bottom: 1px solid #042C53; } .ds-form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 16px; }"
+    },
+    {
+      "name": "Projects Toggle",
+      "kind": "custom",
+      "description": "The `›` button that opens and closes the projects panel.",
+      "html": "<button class=\"ds-projects-toggle\" aria-label=\"Show projects\">›</button>",
+      "css": ".ds-projects-toggle { background: none; border: none; font: inherit; font-size: 20px; color: #042C53; cursor: pointer; } .ds-projects-toggle:focus-visible { outline: 2px solid #185FA5; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quiet Paper",
+    "overview": "A list typed on a plain sheet of paper: one column, in ink, nothing shouting, no ruled lines. The direction draws on two community solutions — one that hides almost everything behind a small `›` toggle and pops the add-form up over a dimmed page, and a general instinct to make the interface feel personal rather than generic.\n\nCourier Prime carries that feeling everywhere: body text, buttons, labels, the lot — one typeface for the whole page. Buttons read as typed, underlined words rather than UI chrome; priority is marked with red ink (`!!` / `!`) rather than color blocks or icons; spacing stays roomy (17px text, 32px line-height) so the page breathes like a typed sheet, not a dense app.",
+    "keyCharacteristics": [
+      "One centered column, not a sidebar",
+      "Typewriter font throughout, no secondary UI font",
+      "No boxes, no ruled lines, no background color blocks",
+      "Priority shown as ink marks, not icons or color fills",
+      "Playful but restrained fun touches (date stamp, coffee ring, a pen-line animation on completion)"
+    ],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Colour carries meaning, not decoration: date blue marks dates and labels, priority red marks only `!!`/`!`, and everything else stays the ink colour on paper.", "section": "colors" }
+    ],
+    "dos": [
+      "Do keep the whole page in Courier Prime — one typeface, no secondary UI font.",
+      "Do mark priority with red ink symbols (`!!` / `!`) to the left of the todo, not color blocks or icons.",
+      "Do reserve date-blue (#185FA5) for dates and form labels only.",
+      "Do let buttons read as typed, underlined words by default — Add is the one deliberate exception.",
+      "Do keep the page one centered column with roomy (32px) line spacing."
+    ],
+    "donts": [
+      "Don't reintroduce ruled lines, boxes, or background color blocks on the \"paper\" — that's the direction the old test CSS strayed from.",
+      "Don't use emoji for priority — the current ‼️/❗️ markers in styles.css are leftover/old, superseded by the plain !!/! ink marks.",
+      "Don't give every button a solid background — that treatment is reserved for Add.",
+      "Don't keep the two-column sidebar grid or the red/blue/green debug outlines in styles.css — they're test scaffolding, not the chosen design."
+    ]
+  }
+}

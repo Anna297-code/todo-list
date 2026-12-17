@@ -37,13 +37,7 @@ function makeDetails(todo) {
   detailsElement.appendChild(summaryElement);
   // add the priority class and, if complete, the "complete" class
 
-  if (todo.priority === "high") {
-    detailsElement.classList.add("priority-high");
-  } else if (todo.priority === "medium") {
-    detailsElement.classList.add("priority-medium");
-  } else {
-    detailsElement.classList.add("priority-low");
-  }
+ 
 
   if (todo.status === "complete") {
     detailsElement.classList.add("complete");
@@ -115,6 +109,13 @@ function makeEditButton(todo) {
 function makeTodoItem(todo, project) {
   // make the li
   const todo_element = document.createElement("li");
+   if (todo.priority === "high") {
+    todo_element.classList.add("priority-high");
+  } else if (todo.priority === "medium") {
+    todo_element.classList.add("priority-medium");
+  } else {
+    todo_element.classList.add("priority-low");
+  }
   // append makeCheckbox(todo), makeDetails(todo) and makeDeleteButton(todo, project)
   const checkBox1 = makeCheckbox(todo);
   const makeDetails1 = makeDetails(todo);

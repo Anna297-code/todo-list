@@ -1,38 +1,30 @@
-.priority-high {
-  background-color: #f8dada;
+.priority-high::before {
+  content: "‼️";
+  position: absolute;
+  left: -40px;
+  color: #a32d2d;
 }
 
-.priority-medium {
-  background-color: #fff0c9;
-}
-
-.priority-low {
-  background-color: #d9eedb;
+.priority-medium::before {
+  content: "❗️";
+  position: absolute;
+  left: -40px;
+  color: #a32d2d;
 }
 
 body {
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  grid-template-rows: auto 1fr;
-
-  grid-template-areas:
-    "sidebar project-name"
-    "sidebar todos";
+  font-family: "Courier Prime", sans-serif;
+  background-color: #fbf8f1;
+  color: #042c53;
+  font-size: 17px;
+  line-height: 32px;
 }
 
-#project-list {
-  grid-area: sidebar;
-  outline: 4px solid red;
-}
-
-#project-name {
-  grid-area: project-name;
-  outline: 4px solid blue;
-}
-
-#todo-list {
-  grid-area: todos;
-  outline: 4px solid green;
+main {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 50px;
 }
 
 .hidden {
@@ -42,4 +34,30 @@ body {
 .complete {
   text-decoration: line-through;
   color: #888888;
+  opacity: 0.5;
+}
+
+#todo-list li {
+  list-style-type: none;
+  padding: 0px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  line-height: 32px;
+  margin-left: auto;
+  position: relative;
+}
+
+button {
+  background-color: #fbf8f1;
+  border: none;
+  color: #042c53;
+  font-size: 17px;
+  font-family: "Courier Prime", sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+li {
+  list-style-type: none;
 }
