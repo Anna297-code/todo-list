@@ -102,14 +102,14 @@ h2 {
   margin-bottom: var(--roomy);
 }
 
-#to-do-form, #project-form {
+#to-do-form,
+#project-form {
   box-sizing: border-box;
   background-color: #fbf8f1;
   border: 1px solid #042c53;
   padding: 24px;
-  width: 100%;
+  width: calc(100% - 32px);
   max-width: 400px;
-  border-radius: 10px;
 
   position: fixed;
   top: 50%;
@@ -119,9 +119,12 @@ h2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+
+  box-shadow: 0 0 0 100vmax rgba(4, 44, 83, 0.35);
 }
 
-#to-do-form.hidden, #project-form.hidden {
+#to-do-form.hidden,
+#project-form.hidden {
   display: none;
 }
 
@@ -130,7 +133,6 @@ h3,
 .form-actions {
   grid-column: 1/-1;
 }
-
 
 .field.half {
   grid-column: auto;
@@ -184,4 +186,11 @@ label {
   border: 1px solid #042c53;
   padding: 8px 24px;
   text-decoration: none;
+}
+
+#to-do-form h3,
+#project-form h3 {
+  margin: 0px;
+  padding-bottom: var(--tight);
+  border-bottom: 1px solid #042c53;
 }
