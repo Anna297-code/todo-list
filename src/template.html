@@ -17,12 +17,18 @@
     <aside id="projects-panel" class="hidden">
       <ul id="project-list"></ul>
       <button id="new-project-button">New project</button>
-      <form id="project-form" class="hidden">
-        <label for="new-project-name">Project name</label>
-        <input type="text" id="new-project-name" required />
 
-        <button type="submit">Add</button>
-        <button type="button" id="cancel-project-button">Cancel</button>
+      <form id="project-form" class="hidden">
+        <h3>New project</h3>
+        <div class="field">
+          <label for="new-project-name">Project name</label>
+          <input type="text" id="new-project-name" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-button">Add</button>
+          <button type="button" id="cancel-project-button">Cancel</button>
+        </div>
       </form>
     </aside>
     <main>

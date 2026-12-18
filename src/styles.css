@@ -102,7 +102,7 @@ h2 {
   margin-bottom: var(--roomy);
 }
 
-#to-do-form {
+#to-do-form, #project-form {
   box-sizing: border-box;
   background-color: #fbf8f1;
   border: 1px solid #042c53;
@@ -121,7 +121,7 @@ h2 {
   gap: 16px;
 }
 
-#to-do-form.hidden {
+#to-do-form.hidden, #project-form.hidden {
   display: none;
 }
 
@@ -130,6 +130,7 @@ h3,
 .form-actions {
   grid-column: 1/-1;
 }
+
 
 .field.half {
   grid-column: auto;
@@ -148,7 +149,9 @@ label {
 }
 
 #to-do-form input,
-#to-do-form select {
+#to-do-form select,
+#project-form input,
+#project-form select {
   border: none;
   font: inherit;
   background-color: transparent;
@@ -166,7 +169,8 @@ label {
   gap: 12px;
 }
 
-#cancel-to-do-button {
+#cancel-to-do-button,
+#cancel-project-button {
   border: 1px solid #042c53;
   padding: 8px 24px;
   background-color: transparent;
