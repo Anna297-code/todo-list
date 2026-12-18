@@ -13,8 +13,7 @@
   </head>
   <body>
     <button id="projects-toggle" aria-label="Show projects">></button>
-    
-    
+
     <aside id="projects-panel" class="hidden">
       <ul id="project-list"></ul>
       <button id="new-project-button">New project</button>
@@ -32,30 +31,46 @@
       <ul id="todo-list"></ul>
     </main>
     <form id="to-do-form" class="hidden">
-      <label for="new-to-do-title">Title</label>
-      <input type="text" id="new-to-do-title" required />
+      <h3>New to-do</h3>
 
-      <label for="new-to-do-description">Description</label>
-      <input type="text" id="new-to-do-description" required />
+      <div class="field">
+        <label for="new-to-do-title">Title</label>
+        <input type="text" id="new-to-do-title" required />
+      </div>
 
-      <label for="new-to-do-date">Due Date</label>
-      <input type="date" id="new-to-do-date" />
+      <div class="field">
+        <label for="new-to-do-description">Description</label>
+        <input type="text" id="new-to-do-description" required />
+      </div>
 
-      <label for="new-to-do-priority">Priority</label>
-      <select id="new-to-do-priority">
-        <option value="high">High</option>
-        <option value="medium">Medium</option>
-        <option value="low">Low</option>
-      </select>
+      <div class="field half">
+        <label for="new-to-do-date">Due Date</label>
+        <input type="date" id="new-to-do-date" />
+      </div>
 
-      <label for="new-to-do-project">Project</label>
-      <select id="new-to-do-project"></select>
+      <div class="field half">
+        <label for="new-to-do-priority">Priority</label>
+        <select id="new-to-do-priority">
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
 
-      <label for="new-to-do-notes">Notes</label>
-      <textarea id="new-to-do-notes"></textarea>
+      <div class="field">
+        <label for="new-to-do-project">Project</label>
+        <select id="new-to-do-project"></select>
+      </div>
 
-      <button type="submit">Add</button>
-      <button type="button" id="cancel-to-do-button">Cancel</button>
+      <div class="field">
+        <label for="new-to-do-notes">Notes</label>
+        <textarea id="new-to-do-notes"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-button">Add</button>
+        <button type="button" id="cancel-to-do-button">Cancel</button>
+      </div>
     </form>
   </body>
 </html>

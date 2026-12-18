@@ -88,12 +88,9 @@ summary {
   gap: 10px;
 }
 
-
 h2 {
   margin-bottom: var(--tight);
 }
-
-
 
 #new-to-do-button {
   margin-bottom: var(--roomy);
@@ -103,4 +100,84 @@ h2 {
   margin: 0px;
   padding: 0px;
   margin-bottom: var(--roomy);
+}
+
+#to-do-form {
+  box-sizing: border-box;
+  background-color: #fbf8f1;
+  border: 1px solid #042c53;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 10px;
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+#to-do-form.hidden {
+  display: none;
+}
+
+.field,
+h3,
+.form-actions {
+  grid-column: 1/-1;
+}
+
+.field.half {
+  grid-column: auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 12px;
+  color: #185fa5;
+  text-transform: uppercase;
+}
+
+#to-do-form input,
+#to-do-form select {
+  border: none;
+  font: inherit;
+  background-color: transparent;
+  border-bottom: 1px solid #042c53;
+}
+
+#to-do-form textarea {
+  border: 1px solid #042c53;
+  font: inherit;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: end;
+  gap: 12px;
+}
+
+#cancel-to-do-button {
+  border: 1px solid #042c53;
+  padding: 8px 24px;
+  background-color: transparent;
+  color: #042c53;
+  text-decoration: none;
+}
+
+.submit-button {
+  color: #fbf8f1;
+  background-color: #042c53;
+  border: 1px solid #042c53;
+  padding: 8px 24px;
+  text-decoration: none;
 }
