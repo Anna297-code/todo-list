@@ -26,6 +26,16 @@ class ProjectList {
     }
   }
 
+   delete(id) {
+    const index = this.#projects.findIndex(function (project) {
+      return project.id === id;
+    });
+
+    if (index !== -1) {
+      this.#projects.splice(index, 1);
+    }
+  }
+
   get defaultProject() {
     const firstProject = this.#projects[0];
     return firstProject;

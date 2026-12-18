@@ -13,6 +13,9 @@
 :root {
   --tight: 8px;
   --roomy: 32px;
+
+  --text: 19px;
+  --small: 13px;
 }
 
 #todo-list,
@@ -29,7 +32,7 @@ body {
   font-family: "Courier Prime", monospace;
   background-color: #fbf8f1;
   color: #042c53;
-  font-size: 17px;
+  font-size: var(--text);
   line-height: 32px;
 }
 
@@ -64,7 +67,7 @@ button {
   background-color: #fbf8f1;
   border: none;
   color: #042c53;
-  font-size: 17px;
+  font-size: var(--text);
   font-family: "Courier Prime", monospace;
   text-decoration: underline;
   cursor: pointer;
@@ -75,6 +78,7 @@ li {
 }
 
 .todo-date {
+  margin-left: auto;
   color: #185fa5;
 }
 
@@ -91,10 +95,17 @@ h2 {
   margin-bottom: var(--roomy);
 }
 
+#new-project-button {
+  margin-bottom: var(--tight);
+}
+
 #project-list {
   margin: 0px;
   padding: 0px;
-  margin-bottom: var(--roomy);
+}
+
+#project-list button {
+  text-decoration: none;
 }
 
 #to-do-form,
@@ -116,6 +127,7 @@ h2 {
   gap: 16px;
 
   box-shadow: 0 0 0 100vmax rgba(4, 44, 83, 0.35);
+  z-index: 10;
 }
 
 #to-do-form.hidden,
@@ -140,7 +152,7 @@ h3,
 }
 
 label {
-  font-size: 12px;
+  font-size: var(--small);
   color: #185fa5;
   text-transform: uppercase;
 }
@@ -153,6 +165,8 @@ label {
   font: inherit;
   background-color: transparent;
   border-bottom: 1px solid #042c53;
+  height: 32px;
+  box-sizing: border-box;
 }
 
 #to-do-form textarea {
@@ -193,11 +207,11 @@ label {
 .empty-message {
   color: #185fa5;
   font-style: italic;
-  font-size: 17px;
+  font-size: var(--text);
 }
 
 #today {
-  font-size: 14px;
+  font-size: var(--text);
   color: #185fa5;
   margin-bottom: var(--tight);
 }
@@ -265,4 +279,8 @@ label {
 
 .just-done .todo-title::after {
   animation: draw-line 0.4s ease-out;
+}
+
+.field.hidden {
+  display: none;
 }

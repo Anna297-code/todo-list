@@ -96,6 +96,8 @@ function makeEditButton(todo) {
   const inputDueDate = document.getElementById("new-to-do-date");
   const inputPriority = document.getElementById("new-to-do-priority");
   const inputNotes = document.getElementById("new-to-do-notes");
+  const projectField = document.getElementById("project-field");
+  const editButtonHeading = document.getElementById("to-do-form-heading");
 
   editButton.addEventListener("click", function () {
     todoBeingEdited = todo;
@@ -106,6 +108,8 @@ function makeEditButton(todo) {
     inputNotes.value = todo.notes;
 
     form.classList.remove("hidden");
+    projectField.classList.add("hidden");
+    editButtonHeading.textContent = "Edit to-do";
   });
 
   return editButton;
@@ -159,7 +163,7 @@ function renderTodos(project) {
   if (project.todos.length === 0) {
     const noToDosElement = document.createElement("li");
     noToDosElement.classList.add("empty-message");
-    noToDosElement.textContent = "Nothing to do. Go and put the kettle on.";
+    noToDosElement.textContent = "Nothing to do, go and put the kettle on :)";
     todo_list_element.appendChild(noToDosElement);
   }
 
@@ -179,7 +183,21 @@ function renderProjects(projectList) {
     //For each project, make an li with a button showing its name
     const list_element = document.createElement("li");
     const button = document.createElement("button");
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
     button.textContent = project.name;
+
+    if (project !== projectList.defaultProject) {
+      list_element.appendChild(deleteButton);
+    }
+
+    deleteButton.addEventListener("click", function () {
+      if (project.id === openProjectId) {
+        openProjectId = projectList.defaultProject.id;
+      }
+      projectList.delete(project.id);
+      redraw(currentList);
+    });
 
     list_element.appendChild(button);
     project_list_element.appendChild(list_element);
@@ -248,6 +266,7 @@ function newProjectForm(projectList) {
 }
 
 function newToDoForm(projectList) {
+  const projectField = document.getElementById("project-field");
   const newToDoButton = document.getElementById("new-to-do-button");
   const form = document.getElementById("to-do-form");
   const inputTitle = document.getElementById("new-to-do-title");
@@ -257,11 +276,14 @@ function newToDoForm(projectList) {
   const inputProjectSelect = document.getElementById("new-to-do-project");
   const inputNotes = document.getElementById("new-to-do-notes");
   const cancelButton = document.getElementById("cancel-to-do-button");
+  const editButtonHeading = document.getElementById("to-do-form-heading");
 
   newToDoButton.addEventListener("click", function () {
     todoBeingEdited = null;
     form.classList.remove("hidden");
     inputProjectSelect.innerHTML = "";
+    editButtonHeading.textContent = "New to-do";
+    projectField.classList.remove("hidden");
 
     for (const project of projectList.Projects) {
       const optionElement = document.createElement("option");
