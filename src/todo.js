@@ -13,6 +13,10 @@ class Todo {
     this.status = "complete";
   }
 
+  markNotDone() {
+    this.status = "not done"
+  }
+
   update(title, description, dueDate, priority, notes) {
     this.title = title;
     this.description = description;

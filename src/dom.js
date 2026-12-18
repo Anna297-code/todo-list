@@ -4,6 +4,7 @@ import { saveProjects } from "./storage.js";
 let openProjectId = null;
 let currentList = null;
 let todoBeingEdited = null;
+let justTicked = null;
 
 const todo_list_element = document.getElementById("todo-list");
 
@@ -18,6 +19,10 @@ function makeDetails(todo) {
   todo_date.classList.add("todo-date");
 
   const parsedDate = parseISO(todo.dueDate); // parsedDate is the date's timestamp
+
+  if (todo === justTicked) {
+    detailsElement.classList.add("just-done");
+  }
 
   if (isValid(parsedDate)) {
     const formattedDate = format(parsedDate, "d MMM yyyy");
@@ -67,8 +72,15 @@ function makeCheckbox(todo) {
 
   // click → todo.markComplete(), then redraw(currentList)
   checkBox.addEventListener("click", function () {
-    todo.markComplete();
+    if (todo.status === "complete") {
+      todo.markNotDone();
+    } else {
+      todo.markComplete();
+      justTicked = todo;
+    }
+
     redraw(currentList);
+    justTicked = null;
   });
   // return the checkbox
   return checkBox;
@@ -144,6 +156,13 @@ function renderTodos(project) {
   project_name_element.textContent = project.name;
   todo_list_element.innerHTML = "";
 
+  if (project.todos.length === 0) {
+    const noToDosElement = document.createElement("li");
+    noToDosElement.classList.add("empty-message");
+    noToDosElement.textContent = "Nothing to do. Go and put the kettle on.";
+    todo_list_element.appendChild(noToDosElement);
+  }
+
   // for each todo: append makeTodoItem(todo, project) to the list
   for (const todo of project.todos) {
     const makeTodoItem1 = makeTodoItem(todo, project);
@@ -184,6 +203,8 @@ function projectsToggle() {
 }
 
 function startPage(projectList) {
+  const today = document.getElementById("today");
+  today.textContent = format(new Date(), "EEEE d MMMM yyyy");
   openProjectId = projectList.defaultProject.id;
   currentList = projectList;
   renderProjects(projectList);
